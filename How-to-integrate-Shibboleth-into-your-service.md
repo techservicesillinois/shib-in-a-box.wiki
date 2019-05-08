@@ -27,3 +27,7 @@ In order to communicate with a shib-in-a-box deployment to complete authenticati
 2. Add sp-key.pem and and sp-cert.pem to the Param store in SSM using approved upon naming convention.
 
 3. Work with Cloud Migration core team to implement specific ecsShibd role for service to retrieve keys from the SSM Param store.
+
+### Register the service as a service provider in the [I-Trust Federation Registry](https://itrust.illinois.edu/federationregistry/)
+
+See steps 1 and 2 in the following Wiki doc: [Setting up Shibboleth on CITES-SMG systems](https://wiki.illinois.edu/wiki/pages/viewpage.action?pageId=100208422)

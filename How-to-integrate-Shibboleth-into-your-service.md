@@ -17,3 +17,13 @@ The service/application that needs to be authenticated against needs to be alrea
 2. Deploy a redis instance to the VPC. (NOTE: There will be a Redis Module written to do this in the future)
 
 ### Refactor service that needs to be authenticated
+
+In order to communicate with a shib-in-a-box deployment to complete authentication, the application will need refactor its security filters to use the Elmr Shib Service API.  See the following documentation: [How to Integrate Elmr into your Service](https://github.com/techservicesillinois/elmr/wiki/How%20to%20Integrate%20elmr%20into%20Your%20Service) 
+
+### Prep Shibboleth Keys
+
+1. Generate Shibboleth Keys.  Please see steps 4 and 5 from this knowledge base article: https://answers.uillinois.edu/illinois/page.php?id=48459
+
+2. Add sp-key.pem and and sp-cert.pem to the Param store in SSM using approved upon naming convention.
+
+3. Work with Cloud Migration core team to implement specific ecsShibd role for service to retrieve keys from the SSM Param store.

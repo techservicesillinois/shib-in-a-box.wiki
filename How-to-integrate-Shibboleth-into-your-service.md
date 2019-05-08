@@ -31,3 +31,11 @@ In order to communicate with a shib-in-a-box deployment to complete authenticati
 ### Register the service as a service provider in the [I-Trust Federation Registry](https://itrust.illinois.edu/federationregistry/)
 
 See steps 1 and 2 in the following Wiki doc: [Setting up Shibboleth on CITES-SMG systems](https://wiki.illinois.edu/wiki/pages/viewpage.action?pageId=100208422)
+
+### Create Terraform code to deploy shib-in-a-box
+
+Like the service/application in question, shib-in-a-box will also be deployed utilizing the [terraform-aws-ecs-service](https://github.com/techservicesillinois/terraform-aws-ecs-service). The following files will be needed:
+
+* terraform.tfvars (TODO: need an example)
+* containers.json ((TODO: need an example)
+* provider.tf

@@ -37,6 +37,10 @@ See steps 1 and 2 in the following Wiki doc: [Setting up Shibboleth on CITES-SMG
 Like the service/application in question, shib-in-a-box will also be deployed utilizing the [terraform-aws-ecs-service](https://github.com/techservicesillinois/terraform-aws-ecs-service). The following files will be needed:
 
 * terraform.tfvars
+* containers.json
+* provider.tf
+
+**terraform.tfvars example**
 
 ```hcl
 #   This ECS service runs in awsvpc mode on Fargate cluster.
@@ -78,7 +82,7 @@ load_balancer {
   container_port     = "8080"
 
   # uri used to forward traffic from the load balancer to the container
-  host_header        = "courses.as-test.techservices.illinois.edu"
+  host_header        = "host.illinois.edu"
   path_pattern       = "/auth/*"
   priority           = "5"
 }
@@ -104,9 +108,10 @@ health_check {
   path = "/auth/Shibboleth.sso/Metadata"
 }
 ```
-* containers.json
 
-```hcl
+**containers.json example**
+
+```json
 [
   {
     "name": "httpd",
@@ -288,4 +293,3 @@ health_check {
   }
 ]
 ```
-* provider.tf

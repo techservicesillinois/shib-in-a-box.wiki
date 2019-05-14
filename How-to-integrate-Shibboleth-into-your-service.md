@@ -37,6 +37,10 @@ See steps 1 and 2 in the following Wiki doc: [Setting up Shibboleth on CITES-SMG
 Create shibd-sealer-data secret:    
 [terraform-aws-shibd-data-sealer](https://github.com/techservicesillinois/terraform-aws-shibd-data-sealer)
 
+Create ecs-shibd-sealer-data-role and add that role as the value to SECRET_ID for the cron container.
+[terraform-aws-ecs-shibd-data-sealer-role](https://github.com/techservicesillinois/terraform-aws-ecs-shibd-data-sealer-role)
+
+
 Like the service/application in question, shib-in-a-box will also be deployed utilizing the [terraform-aws-ecs-service](https://github.com/techservicesillinois/terraform-aws-ecs-service). The following files will be needed:
 
 * terraform.tfvars
@@ -251,7 +255,7 @@ health_check {
       },
       {
         "name": "SECRET_ID",
-        "value": "shib-test5"
+        "value": "ecs-shibd-data-sealer-role value"
       }
     ],
     "healthcheck": {

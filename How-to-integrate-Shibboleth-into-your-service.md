@@ -34,6 +34,9 @@ See steps 1 and 2 in the following Wiki doc: [Setting up Shibboleth on CITES-SMG
 
 ### Create Terraform code to deploy shib-in-a-box
 
+Create shibd-sealer-data secret:    
+[terraform-aws-shibd-data-sealer](https://github.com/techservicesillinois/terraform-aws-shibd-data-sealer)
+
 Like the service/application in question, shib-in-a-box will also be deployed utilizing the [terraform-aws-ecs-service](https://github.com/techservicesillinois/terraform-aws-ecs-service). The following files will be needed:
 
 * terraform.tfvars

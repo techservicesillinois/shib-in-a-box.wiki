@@ -62,57 +62,58 @@ Like the service/application in question, shib-in-a-box will also be deployed ut
 #   Note the trailing "/". Expect a "404 Not Found" error because URL
 #   doesn't exist in container.
 
-terragrunt = {
-  include {
-    path = "${find_in_parent_folders()}"
+
+include {
+  path = "${find_in_parent_folders()}"
+}
+
+terraform {
+  source = "git@github.com:techservicesillinois/terraform-aws-ecs-service?ref=v3.0.4"
+}
+
+inputs = {
+  #   Service name.
+  name = "cis-shib-service"
+
+  #   ECS configuration.
+  cluster = "cis"
+
+  #   Load balancer configuration.
+  load_balancer = {
+    # load balancer name and incoming listener port
+    name               = "public2"
+    port               = "443"
+
+    # container name and port should match containers.json
+    container_name     = "httpd"
+    container_port     = "8080"
+
+    # uri used to forward traffic from the load balancer to the container
+    host_header        = "host.illinois.edu"
+    path_pattern       = "/auth/*"
+    priority           = "5"
   }
 
-  terraform {
-    source = "git::git@github.com:cites-illinois/as-aws-modules//ecs-service?ref=v0.7.14"
+  #   Network configuration. (awsvpc mode only)
+  network_configuration = {
+    # private network is unusable with Fargate because the container 
+    # can not be downloaded. Only use the public or nat tier.
+    vpc              = "techservicesastest2-vpc"
+    tier             = "public"
+
+    # When we use the public tier with FARGATE, we must set the
+    # assign_public_ip to true. If you don't set it to true, the container
+    # will fail on load because it has no access to the internet.
+    assign_public_ip = "true"
   }
-}
 
-#   Service name.
-name = "cis-shib-service"
+  task_definition = {
+    task_role_arn = "ecsShibdExampleRole"
+  }
 
-#   ECS configuration.
-cluster = "cis"
-
-#   Load balancer configuration.
-load_balancer {
-  # load balancer name and incoming listener port
-  name               = "public2"
-  port               = "443"
-
-  # container name and port should match containers.json
-  container_name     = "httpd"
-  container_port     = "8080"
-
-  # uri used to forward traffic from the load balancer to the container
-  host_header        = "host.illinois.edu"
-  path_pattern       = "/auth/*"
-  priority           = "5"
-}
-
-#   Network configuration. (awsvpc mode only)
-network_configuration {
-  # private network is unusable with Fargate because the container 
-  # can not be downloaded. Only use the public or nat tier.
-  vpc              = "techservicesastest2-vpc"
-  tier             = "public"
-
-  # When we use the public tier with FARGATE, we must set the
-  # assign_public_ip to true. If you don't set it to true, the container
-  # will fail on load because it has no access to the internet.
-  assign_public_ip = "true"
-}
-
-task_definition {
-  task_role_arn = "ecsShibdExampleRole"
-}
-
-health_check {
-  path = "/auth/Shibboleth.sso/Metadata"
+  health_check = {
+    path = "/auth/Shibboleth.sso/Metadata"
+  }
 }
 ```
 
